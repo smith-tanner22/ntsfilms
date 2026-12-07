@@ -25,5 +25,18 @@ if (video) {
     video.play().catch(() => {
       // Autoplay blocked (e.g. low-power mode): keep the gradient backdrop.
     });
+
+    // iPhone Safari's WebM support doesn't always honor `loop`: the clip plays
+    // once and freezes on the last frame. Jump back to the start ourselves just
+    // before the end, and again if it does manage to end.
+    const restart = () => {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    };
+    video.addEventListener('ended', restart);
+    video.addEventListener('timeupdate', () => {
+      const d = video.duration;
+      if (Number.isFinite(d) && d > 1 && video.currentTime >= d - 0.3) restart();
+    });
   }
 }
