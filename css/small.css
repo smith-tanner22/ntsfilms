@@ -5,6 +5,10 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+body {
+  margin: 0;
+}
+
 main {
   padding: 20px 12px 10px 20px;
 }
@@ -125,7 +129,8 @@ p {
     display: block;
     width: 100%;
     background-color: #0e1821;
-    max-height: 25vh;
+    /* Fit every link; only scroll if the screen is too short to show them all */
+    max-height: calc(100vh - 210px);
     overflow-y: auto;
     top: 50px;
     left: 0px;
