@@ -2,6 +2,16 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const blockingCategories = new Set(["FILMING", "OTHER"]);
+// These categories only block a date when I'm assigned to the event (e.g., a game I'm filming,
+// not one assigned to someone else or still unassigned).
+const assignedOnlyCategories = new Set(["SPORTS"]);
+// Names or emails that identify me as the assigned crew member. Override with ASSIGNEE_MATCH="Name,email".
+const assigneeMatches = (process.env.ASSIGNEE_MATCH || "Tanner Smith")
+  .split(",")
+  .map((value) => value.trim().toLowerCase())
+  .filter(Boolean);
+// Properties where a calendar feed typically lists who is assigned to an event.
+const assignmentProperties = new Set(["ATTENDEE", "ORGANIZER", "DESCRIPTION", "CONTACT", "RESOURCES"]);
 const outputPath = path.join("json", "availability.json");
 
 function unfoldIcsLines(icsText) {
@@ -42,6 +52,12 @@ function parseProperty(line) {
   };
 }
 
+function unescapeIcsText(value) {
+  return value
+    .replace(/\\n/gi, "\n")
+    .replace(/\\([,;\\])/g, "$1");
+}
+
 function parseEvents(icsText) {
   const lines = unfoldIcsLines(icsText);
   const events = [];
@@ -75,6 +91,15 @@ function parseEvents(icsText) {
         value: property.value,
         isDateOnly: property.params.VALUE === "DATE"
       };
+      continue;
+    }
+
+    if (assignmentProperties.has(property.name) || property.name.startsWith("X-")) {
+      const text = unescapeIcsText([property.params.CN || "", property.value].join(" "));
+      currentEvent.assignmentText = `${currentEvent.assignmentText || ""} ${text}`;
+      if (property.name === "ATTENDEE") {
+        currentEvent.hasAttendees = true;
+      }
       continue;
     }
 
@@ -165,13 +190,32 @@ const icsText = await readCalendarFeed();
 const events = parseEvents(icsText);
 const unavailableDates = new Set();
 const categoryCounts = {};
+const assignedOnlyStats = { assignedToMe: 0, assignedToOthers: 0, noAssigneeFound: 0 };
+
+function isAssignedToMe(event) {
+  const text = (event.assignmentText || "").toLowerCase();
+  return assigneeMatches.some((match) => text.includes(match));
+}
 
 for (const event of events) {
   for (const category of event.categories || []) {
     categoryCounts[category] = (categoryCounts[category] || 0) + 1;
   }
 
-  const blocksDate = (event.categories || []).some((category) => blockingCategories.has(category));
+  const categories = event.categories || [];
+  let blocksDate = categories.some((category) => blockingCategories.has(category));
+
+  if (!blocksDate && categories.some((category) => assignedOnlyCategories.has(category))) {
+    if (isAssignedToMe(event)) {
+      assignedOnlyStats.assignedToMe += 1;
+      blocksDate = true;
+    } else if (event.hasAttendees) {
+      assignedOnlyStats.assignedToOthers += 1;
+    } else {
+      assignedOnlyStats.noAssigneeFound += 1;
+    }
+  }
+
   if (!blocksDate) {
     continue;
   }
@@ -202,3 +246,8 @@ await fs.mkdir(path.dirname(outputPath), { recursive: true });
 await fs.writeFile(outputPath, `${JSON.stringify(availability, null, 2)}\n`);
 
 console.log(`Wrote ${availability.unavailableDates.length} unavailable dates to ${outputPath}.`);
+// Counts only (no names), so the public Actions log shows whether assignment matching is working.
+console.log(
+  `${[...assignedOnlyCategories].join("/")} events: ${assignedOnlyStats.assignedToMe} assigned to me (blocked), ` +
+  `${assignedOnlyStats.assignedToOthers} assigned to others, ${assignedOnlyStats.noAssigneeFound} with no assignee found.`
+);
