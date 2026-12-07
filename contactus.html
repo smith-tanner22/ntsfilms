@@ -50,6 +50,7 @@
         <a href="index.html">Home</a>
         <a href="gallery.html">Gallery</a>
         <a href="reviews.html">Reviews</a>
+        <a href="pricing.html">Pricing</a>
         <a href="contactus.html">Contact Us</a>
     </div>
 </div>
@@ -57,6 +58,9 @@
     <h1>Start a Conversation</h1>
     <p class="contact-intro">
         Tell us what you are planning, and we will follow up with the right next step.
+    </p>
+    <p class="pricing-link">
+        Planning a wedding? <a href="pricing.html">See wedding pricing</a>
     </p>
     <section class="ftco-section">
         <div class="container">
@@ -185,6 +189,22 @@
                                     <div id="weddingFields" class="conditional-section" data-section="wedding">
                                         <div class="col-md-12">
                                             <div class="form-group">
+                                                <label class="label" for="package">Which package are you interested in?</label>
+                                                <select name="package" id="package" class="form-control">
+                                                    <option value="Not sure yet">Not sure yet</option>
+                                                    <option value="Ceremony Only ($750)">Ceremony Only ($750)</option>
+                                                    <option value="Ceremony + Reception ($1,500)">Ceremony + Reception ($1,500)</option>
+                                                    <option value="The Full Day ($2,250)">The Full Day ($2,250)</option>
+                                                    <option value="Temple Only ($750)">Temple Only ($750)</option>
+                                                    <option value="Temple + Reception ($1,500)">Temple + Reception ($1,500)</option>
+                                                    <option value="Temple, Ring Ceremony + Reception ($2,250)">Temple, Ring Ceremony + Reception ($2,250)</option>
+                                                    <option value="Custom (mix and match)">Custom (mix and match)</option>
+                                                </select>
+                                                <small class="field-hint"><a href="pricing.html">Compare packages</a></small>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <div class="form-group">
                                                 <label class="label" for="partnerName">Partner's Full Name</label>
                                                 <input
                                                     type="text"
@@ -293,7 +313,7 @@
                                                     </select>
                                                 </div>
                                                 <div class="form-group">
-                                                    <label for="ceremony">Ceremony Coverage</label>
+                                                    <label for="ceremony">Ceremony / Ring Ceremony Coverage</label>
                                                     <select name="ceremony" id="ceremony" class="form-control">
                                                         <option value="yes">Yes</option>
                                                         <option value="no">No</option>
@@ -835,6 +855,58 @@
     }
   });
 
+	  const packageSelect = document.getElementById("package");
+	  const packageFromUrl = {
+	    "ceremony": "Ceremony Only ($750)",
+	    "ceremony-reception": "Ceremony + Reception ($1,500)",
+	    "full-day": "The Full Day ($2,250)",
+	    "temple": "Temple Only ($750)",
+	    "temple-reception": "Temple + Reception ($1,500)",
+	    "temple-ring-reception": "Temple, Ring Ceremony + Reception ($2,250)"
+	  };
+	  const packageCoverage = {
+	    "Ceremony Only ($750)": { firstLooksOn: "no", firstLooksPre: "no", gettingReady: "no", ceremony: "yes", reception: "no" },
+	    "Ceremony + Reception ($1,500)": { firstLooksOn: "no", firstLooksPre: "no", gettingReady: "no", ceremony: "yes", reception: "yes" },
+	    "The Full Day ($2,250)": { firstLooksOn: "yes", firstLooksPre: "no", gettingReady: "yes", ceremony: "yes", reception: "yes" },
+	    // Temple packages: "ceremony" here means the ring ceremony.
+	    "Temple Only ($750)": { temple: true, firstLooksOn: "no", firstLooksPre: "no", gettingReady: "no", ceremony: "no", familyPics: "yes", templeExit: "yes", reception: "no" },
+	    "Temple + Reception ($1,500)": { temple: true, firstLooksOn: "no", firstLooksPre: "no", gettingReady: "no", ceremony: "no", familyPics: "yes", templeExit: "yes", reception: "yes" },
+	    "Temple, Ring Ceremony + Reception ($2,250)": { temple: true, firstLooksOn: "no", firstLooksPre: "no", gettingReady: "no", ceremony: "yes", familyPics: "yes", templeExit: "yes", reception: "yes" }
+	  };
+
+	  // Pre-set the coverage questions so they match the chosen package.
+	  function applyPackageCoverage() {
+	    const coverage = packageCoverage[packageSelect.value];
+	    if (!coverage) {
+	      return;
+	    }
+	    if (coverage.temple) {
+	      templeWedding.checked = true;
+	      updateTempleExit();
+	    }
+	    Object.entries(coverage).forEach(([id, value]) => {
+	      if (id !== "temple") {
+	        document.getElementById(id).value = value;
+	      }
+	    });
+	  }
+
+	  // Links from pricing.html arrive as contactus.html?package=<tier>.
+	  function applyPackageFromUrl() {
+	    const requested = new URLSearchParams(window.location.search).get("package");
+	    if (!requested) {
+	      return;
+	    }
+	    projectType.value = "wedding";
+	    if (packageFromUrl[requested]) {
+	      packageSelect.value = packageFromUrl[requested];
+	      applyPackageCoverage();
+	    }
+	  }
+
+	  packageSelect.addEventListener("change", applyPackageCoverage);
+
+	  applyPackageFromUrl();
 	  updateForm();
 		  renderAvailabilityCalendar();
 		  loadAvailabilityData();

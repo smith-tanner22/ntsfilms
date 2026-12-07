@@ -290,3 +290,44 @@ footer {
     padding-top: 400px;
   }
 }
+
+/* Pricing / booking call to action inside the homepage sections */
+.home-cta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+.home-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 11px 22px;
+  background: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 8px;
+  color: #0e1821;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 160ms var(--ease-out), background-color 160ms var(--ease-out);
+}
+.home-cta-btn.is-ghost {
+  background: transparent;
+  color: #ffffff;
+}
+@media (hover: hover) and (pointer: fine) {
+  .home-cta-btn:hover {
+    transform: scale(1.03);
+  }
+  .home-cta-btn.is-ghost:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+.home-cta-btn:active {
+  transform: scale(0.97);
+}

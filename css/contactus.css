@@ -51,6 +51,25 @@ h1 {
     text-align: center;
 }
 
+.pricing-link {
+    margin: -18px auto 30px;
+    color: var(--contact-muted);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+.pricing-link a,
+.field-hint a {
+    color: var(--contact-primary);
+    font-weight: 750;
+}
+
+.field-hint {
+    margin-top: 6px;
+    font-size: 0.85rem;
+}
+
 .ftco-section,
 .wrapper,
 .contact-wrap {
