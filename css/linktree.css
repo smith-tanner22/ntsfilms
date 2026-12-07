@@ -1,0 +1,412 @@
+/* Link Tree page — uses the site palette (nav navy, steel blue, warm accent) */
+:root {
+  --lt-navy: #0e1821;
+  --lt-navy-2: #142331;
+  --lt-steel: #315f78;
+  --lt-slate: #587792;
+  --lt-accent: #9a6d42;
+  --lt-accent-light: #d8bd99;
+  --lt-cream: #f6f7f4;
+  --lt-ink: #11181f;
+  --lt-text: #eef2f4;
+  --lt-muted: rgba(238, 242, 244, 0.66);
+  --lt-line: rgba(255, 255, 255, 0.14);
+  --lt-radius: 8px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --lt-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --lt-slab: 'Josefin Slab', serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.lt-body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--lt-navy);
+  color: var(--lt-text);
+  font-family: var(--lt-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+
+.lt-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: clamp(380px, 52svh, 500px);
+  padding: calc(22px + env(safe-area-inset-top)) 20px 32px;
+  overflow: hidden;
+  isolation: isolate;
+  /* Shown until (or instead of) the video */
+  background:
+    radial-gradient(ellipse at 50% 35%, rgba(88, 119, 146, 0.55), transparent 70%),
+    linear-gradient(180deg, var(--lt-steel) 0%, var(--lt-navy-2) 70%, var(--lt-navy) 100%);
+}
+
+/* On phones the frame fills the hero's height and only the sides are trimmed.
+   On wide screens the top/bottom get trimmed; bias that toward the top so
+   faces stay in view. */
+.lt-hero-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+}
+
+.lt-hero-video.is-ready {
+  opacity: 1;
+}
+
+.lt-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(14, 24, 33, 0.55) 0%, rgba(14, 24, 33, 0) 34%),
+    linear-gradient(0deg, var(--lt-navy) 0%, rgba(14, 24, 33, 0.78) 24%, rgba(14, 24, 33, 0) 62%);
+}
+
+.lt-logo {
+  display: block;
+  width: clamp(104px, 30vw, 132px);
+  border-radius: 50%;
+  transition: transform 200ms var(--ease-out);
+}
+
+.lt-logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 2px 12px rgba(0, 0, 0, 0.35));
+}
+
+.lt-logo:focus-visible {
+  outline: 3px solid var(--lt-accent-light);
+  outline-offset: 6px;
+}
+
+.lt-hero-copy {
+  text-align: center;
+}
+
+.lt-kicker {
+  margin: 0 0 10px;
+  color: var(--lt-accent-light);
+  font-family: var(--lt-slab);
+  font-size: 0.95rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+.lt-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--lt-sans);
+  font-size: clamp(2.1rem, 9vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* MAIN */
+
+.lt-main {
+  width: min(100%, 480px);
+  margin: 0 auto;
+  padding: 4px 18px 24px;
+}
+
+.lt-intro {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+  padding: 0 2px;
+}
+
+.lt-avatar {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.lt-intro p {
+  margin: 0;
+  color: var(--lt-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* LINKS */
+
+.lt-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lt-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  padding: 12px 16px 12px 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--lt-line);
+  border-radius: var(--lt-radius);
+  color: var(--lt-text);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out);
+}
+
+.lt-icon {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: var(--lt-text);
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: var(--lt-radius);
+}
+
+.lt-link svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lt-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.lt-text strong,
+.lt-text small {
+  display: block;
+}
+
+.lt-text strong {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.lt-text small {
+  margin-top: 3px;
+  color: var(--lt-muted);
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.lt-arrow {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--lt-muted);
+  transition: transform 200ms var(--ease-out), color 160ms var(--ease-out);
+}
+
+.lt-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Primary: Book a Project */
+.lt-link.is-primary {
+  background: var(--lt-cream);
+  border-color: transparent;
+  color: var(--lt-ink);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.lt-link.is-primary .lt-icon {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--lt-accent), var(--lt-steel));
+}
+
+.lt-link.is-primary small {
+  color: #5c6670;
+}
+
+.lt-link.is-primary .lt-arrow {
+  color: var(--lt-steel);
+}
+
+/* YouTube + Instagram side by side */
+.lt-social {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.lt-link.is-tile {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+}
+
+.lt-social .lt-link:first-child .lt-icon {
+  color: #ff6b6b;
+  background: rgba(215, 47, 47, 0.16);
+}
+
+.lt-social .lt-link:last-child .lt-icon {
+  color: #f08fc0;
+  background: linear-gradient(135deg, rgba(240, 148, 51, 0.2), rgba(188, 42, 141, 0.22), rgba(81, 91, 212, 0.2));
+}
+
+/* Main Website: lighter weight, it's the catch-all */
+.lt-link.is-quiet {
+  background: transparent;
+  border-style: dashed;
+}
+
+/* Interaction */
+@media (hover: hover) and (pointer: fine) {
+  .lt-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-2px);
+  }
+
+  .lt-link.is-primary:hover {
+    background-color: #ffffff;
+  }
+
+  .lt-link:hover .lt-arrow {
+    color: var(--lt-text);
+    transform: translateX(3px);
+  }
+
+  .lt-link.is-primary:hover .lt-arrow {
+    color: var(--lt-navy);
+  }
+
+  .lt-logo:hover {
+    transform: scale(1.03);
+  }
+}
+
+.lt-link:active {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+}
+
+.lt-link:focus-visible {
+  outline: 3px solid var(--lt-accent-light);
+  outline-offset: 3px;
+}
+
+/* Entrance: links rise in one after another */
+@keyframes lt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.lt-hero-copy,
+.lt-intro,
+.lt-links > * {
+  animation: lt-rise 600ms var(--ease-out) both;
+}
+
+.lt-hero-copy { animation-delay: 80ms; }
+.lt-intro { animation-delay: 160ms; }
+.lt-links > :nth-child(1) { animation-delay: 220ms; }
+.lt-links > :nth-child(2) { animation-delay: 270ms; }
+.lt-links > :nth-child(3) { animation-delay: 320ms; }
+.lt-links > :nth-child(4) { animation-delay: 370ms; }
+.lt-links > :nth-child(5) { animation-delay: 420ms; }
+
+/* FOOTER */
+
+.lt-footer {
+  padding: 12px 20px calc(28px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.lt-footer p {
+  margin: 0;
+  color: rgba(238, 242, 244, 0.4);
+  font-family: var(--lt-slab);
+  font-size: 0.85rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Larger screens: a taller, more cinematic hero */
+@media (min-width: 701px) {
+  .lt-hero {
+    height: clamp(460px, 60vh, 640px);
+    padding-top: 32px;
+    padding-bottom: 40px;
+  }
+
+  .lt-main {
+    padding-top: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lt-hero-copy,
+  .lt-intro,
+  .lt-links > * {
+    animation: none;
+  }
+
+  .lt-hero-video {
+    transition: opacity 200ms linear;
+  }
+
+  .lt-link,
+  .lt-arrow,
+  .lt-logo {
+    transition: none;
+  }
+
+  .lt-link:hover,
+  .lt-link:active,
+  .lt-link:hover .lt-arrow {
+    transform: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .lt-link {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+
+  .lt-text small,
+  .lt-intro p {
+    color: var(--lt-text);
+  }
+}

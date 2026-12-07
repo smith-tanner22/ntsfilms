@@ -331,3 +331,57 @@ footer {
 .home-cta-btn:active {
   transform: scale(0.97);
 }
+
+/* Pricing + contact buttons at the very top of the first section, so they're
+   on screen right away (directly under the video on phones). */
+.home-lead {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 8px;
+}
+.home-lead .home-cta {
+  margin-top: 0;
+}
+.home-lead .home-cta-btn {
+  flex: 1 1 0;
+  min-height: 50px;
+  padding-left: 12px;
+  padding-right: 12px;
+  white-space: nowrap;
+  text-align: center;
+}
+@media screen and (orientation: landscape) {
+  .home-lead {
+    max-width: 31.25vw;
+    margin-bottom: 24px;
+  }
+}
+@media screen and (orientation: landscape) and (max-width: 900px) {
+  /* Phones turned sideways: column is narrow, so stack the buttons */
+  .home-lead .home-cta {
+    flex-direction: column;
+  }
+}
+
+/* SEO heading: the page's h1 says what and where, sitting as a small label
+   above "Experience" (which is now an h2 but keeps its old centered look). */
+.home-kicker {
+  position: relative;
+  z-index: 2;
+  margin: 18px 0 0;
+  color: #cbd5e1;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+#first-content > .title {
+  text-align: center;
+}
+@media screen and (orientation: landscape) {
+  .home-kicker {
+    max-width: 31.25vw;
+  }
+}

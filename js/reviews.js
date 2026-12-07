@@ -29,10 +29,8 @@ fetch(requestURL)
       rating.textContent = '⭐⭐⭐⭐⭐';
       review.textContent = reviews[i].review;
       img.setAttribute('src', reviews[i].imageurl);
-      img.setAttribute(
-        'alt',
-        reviews[i].name + ' ' + reviews[i].type + 'with ' + reviews[i].name
-      );
+      img.setAttribute('alt', reviews[i].name + ' ' + reviews[i].type.toLowerCase() + ' film');
+      img.setAttribute('loading', 'lazy');
 
       // testimonial.appendChild(card);
       // testimonial.appendChild(h2);

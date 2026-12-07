@@ -55,30 +55,28 @@ const legacyVideos = [
   ];
   
   function createCard(video, index) {
-    const card = document.createElement('div');
+    // A real <a> (not a clickable div) so search engines and screen readers
+    // see each film as a link.
+    const card = document.createElement('a');
     card.className = 'video-card';
-    card.setAttribute('role', 'link');
-    card.setAttribute('tabindex', '0');
+    card.href = `https://www.youtube.com/watch?v=${video.youtubeId}`;
+    card.target = '_blank';
+    card.rel = 'noopener noreferrer';
     card.setAttribute('aria-label', `Watch "${video.title}" on YouTube`);
     card.style.setProperty('--stagger-index', Math.min(index, 12));
-
-    const openVideo = () => {
-      window.open(`https://www.youtube.com/watch?v=${video.youtubeId}`, '_blank', 'noopener,noreferrer');
-    };
-    card.addEventListener('click', openVideo);
-    card.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Enter' || ev.key === ' ' || ev.key === 'Spacebar') {
-        ev.preventDefault();
-        openVideo();
-      }
-    });
 
     const thumbWrapper = document.createElement('div');
     thumbWrapper.className = 'thumbnail-wrapper';
 
     const img = document.createElement('img');
     img.src = `https://img.youtube.com/vi/${video.youtubeId}/mqdefault.jpg`;
-    img.alt = video.title;
+    img.alt = video.description
+      ? `${video.title} wedding film, ${video.description}`
+      : `${video.title} wedding film`;
+    img.loading = index < 6 ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    img.width = 320;
+    img.height = 180;
   
     const playBtn = document.createElement('div');
     playBtn.className = 'play-btn';
