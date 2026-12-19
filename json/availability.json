@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:04:57.660Z",
+  "generatedAt": "2026-12-19T17:58:50.788Z",
   "timezone": "America/Phoenix",
   "blockingCategories": [
     "FILMING",
@@ -82,7 +82,6 @@
     "2026-12-16",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-22",
     "2026-12-23",
     "2026-12-24",
     "2026-12-25",
@@ -108,6 +107,6 @@
     "DELIVERY": 4,
     "FILMING": 65,
     "OTHER": 8,
-    "SPORTS": 44
+    "SPORTS": 43
   }
 }
